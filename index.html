@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>借上げ社宅 vs 住宅手当 実質手取りチェッカー</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>借上げ社宅・社員寮 vs 住宅手当 vs 一般賃貸<br><small>実質手取り＆令和8年10月現物給与・社保・税金トラップ防衛チェッカー</small></h1>
+<p><span class="badge ref">参考目安（2026年12月時点）</span> 全プリセットは手入力で上書きできます。</p>
+<section><h2>基本収入・勤務地</h2><label>基本給（月額・円）<input id="base" type="text" inputmode="decimal"></label><label>賞与（年間・円）<input id="bonus" type="text" inputmode="decimal"></label><label>勤務地都道府県<select id="pref"></select></label><label>1㎡単価 手動上書き（円・空欄=都道府県プリセット）<input id="unitOverride" type="text" inputmode="decimal"></label><label>社保率 本人負担合計（%）<input id="siRate" type="text" inputmode="decimal"></label><label>雇用保険率（%）<input id="empRate" type="text" inputmode="decimal"></label></section>
+<section><h2>ルートA：借上げ社宅・寮</h2><label>物件の市場家賃（参考・月額）<input id="marketRent" type="text" inputmode="decimal"></label><label>総床面積（㎡）<input id="area" type="text" inputmode="decimal"></label><label>本人負担家賃（月額）<input id="selfPay" type="text" inputmode="decimal"></label><label>初期費用（本人負担）<input id="initialA" type="text" inputmode="decimal"></label><label>賃貸料相当額（月額・空欄=簡易推定）<input id="rentalEq" type="text" inputmode="decimal"></label><label class="chk"><input id="qualified" type="checkbox" checked> 本人負担が賃貸料相当額の50%以上（基準クリア）</label></section>
+<section><h2>ルートB：住宅手当＋一般賃貸（Cは手当0円）</h2><label>住宅手当（月額）<input id="allowance" type="text" inputmode="decimal"></label><label>賃貸家賃（月額）<input id="rentB" type="text" inputmode="decimal"></label><label>初期費用（本人負担）<input id="initialB" type="text" inputmode="decimal"></label><label>居住予定年数（年）<input id="stayYears" type="text" inputmode="decimal"></label></section>
+<button id="reset" type="button">設定リセット</button>
+<h2>3ルート比較（実質自由資金）</h2><div id="routes" class="routes"></div>
+<h2>住宅手当のリアル目減り率</h2><p id="erosion" class="card"></p>
+<h2>令和8年10月改正 現物給与価額 計算内訳</h2><p id="inkind" class="card"></p>
+<h2>5大トラップ アラート</h2><ul id="alerts"></ul>
+<h2>確認チェックリスト</h2><pre id="checklist"></pre><button id="copy" type="button">1クリックでコピー</button> <span id="copyMsg"></span>
+<footer><p>免責: 本ツールは令和8年度（2026年）の税制・協会けんぽ東京支部料率・日本年金機構現物給与価額（令和8年10月改正）に基づく概算（参考目安）です。実際の等級・健保組合料率・会社の社宅規程により変動します。最終判断は給与明細・人事規程等でご確認ください。</p></footer>
+</main><script src="app.js"></script></body></html>
